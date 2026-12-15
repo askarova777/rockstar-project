@@ -33,12 +33,29 @@ inline bool isValidStroke(unsigned int key, long long ms)
 inline void registerKeyPress(unsigned int key)
 {
     if (isValidStroke(key, dtmsSince(startTime))) {
-        switch (key) {
-        // TODO
+        switch (key)  {
+        case KEY_ONE:
+            play(key1Sound);
+            break;
+        case KEY_TWO:
+            play(key2Sound);
+            break;
+        case KEY_THREE:
+            play(key3Sound);
+            break;
+        case KEY_FOUR:
+            play(key4Sound);
+            break;
         }
-        // TODO
+        score++;
+        combo++;
+        if (combo > maxCombo) {
+            maxCombo = combo;
+        }
     } else {
-        // TODO
+        combo = 0;
+        misses++;
+        play(keyMissSound);
     }
 }
 
@@ -49,7 +66,9 @@ inline void checkForLateKeys()
         if (track[i].type != KEY_NULL && ms > track[i].timestamp) {
             if (ms - track[i].timestamp > reactionEpsilon + forgivenessEpsilon) {
                 track[i].type = KEY_NULL;
-                // TODO
+                combo = 0;
+                misses++;
+                play(keyMissSound);
             }
         }
     }
