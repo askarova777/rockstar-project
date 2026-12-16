@@ -5,13 +5,26 @@
 #include "graphics.h"
 #include "track.h"
 
+void resetGame()
+{
+    score = 0;
+    combo = 0;
+    maxCombo = 0;
+    misses = 0;
+
+    unloadTrack();
+    loadTrack();
+}
+
 void update()
 {
     switch (programState) {
     case menuState:
-        // TODO
-        programState = playingState;
-        startTime = std::chrono::steady_clock::now() + std::chrono::milliseconds(trackSpacing);
+        if (IsKeyPressed(KEY_ENTER)) {
+            resetGame();
+            programState = playingState;
+            startTime = std::chrono::steady_clock::now() + std::chrono::milliseconds(trackSpacing);
+        }
         break;
     case playingState:
         for (int key = KEY_ONE; key <= KEY_FOUR; key++) {
@@ -22,14 +35,13 @@ void update()
         checkForLateKeys();
 
         if (dtmsSince(startTime) > track[trackSize - 1].timestamp + trackSpacing) {
-            // TODO
+            programState = endState;
         }
 
         break;
     case endState:
         if (IsKeyPressed(KEY_ENTER)) {
             programState = menuState;
-            // TODO
         }
         break;
     }
